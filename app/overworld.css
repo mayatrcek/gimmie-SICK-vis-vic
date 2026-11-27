@@ -742,16 +742,28 @@
   .srcs dd{margin:0;color:var(--ink)}
   .srcs-rating{margin:0 0 14px;line-height:1.55}
   .srcs-note{margin:14px 0 0;color:var(--muted);font-size:13px}
-  /* Sources dropdown: a boxed VT323 tab, the panel rolls down under it. */
-  .srcs-dd{margin:0 0 16px;interpolate-size:allow-keywords}
-  .srcs-tab{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
-    font-family:var(--font-hud);color:var(--ink);text-transform:uppercase;
-    border:2px solid var(--ink);padding:6px 14px;margin-bottom:10px}
+  /* Sources dropdown, per ui_design/overworld: the tab is an input-style chip
+     (bone, 2px ink, shadow-tap, VT323 uppercase label) that presses into its
+     shadow; open it gets the tabs-active cobalt marker. The panel below is a
+     standard card (bone, 2px ink, 6px ink shadow) that rolls down. */
+  .srcs-dd{margin:0 0 22px;interpolate-size:allow-keywords}
+  .srcs-tab{display:inline-flex;align-items:center;gap:12px;cursor:pointer;list-style:none;
+    font-family:var(--font-hud);text-transform:uppercase;color:var(--ink);background:var(--panel);
+    border:2px solid var(--ink);box-shadow:2px 2px 0 0 var(--ink);padding:8px 14px;margin-bottom:14px;
+    transition:transform .08s,box-shadow .08s}
   .srcs-tab::-webkit-details-marker{display:none}
-  .srcs-tab h2{font:inherit;font-size:28px;line-height:1;margin:0;font-weight:400}
-  .srcs-arrow{font-size:22px;line-height:1;transition:transform .3s var(--ease-shut)}
+  .srcs-tab:active{transform:translate(2px,2px);box-shadow:none}
+  .srcs-tab:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+  .srcs-dd[open] .srcs-tab{box-shadow:2px 2px 0 0 var(--ink),inset 0 -4px 0 0 var(--accent)}
+  .srcs-tab h2{font:inherit;font-size:22px;line-height:1;margin:0;font-weight:400;letter-spacing:.02em}
+  /* stepped pixel caret, 7x4 cells of 2px: no icon font on the site */
+  .srcs-arrow{width:14px;height:8px;background:currentColor;flex:none;
+    clip-path:polygon(0 0,100% 0,100% 25%,85.71% 25%,85.71% 50%,71.43% 50%,71.43% 75%,57.14% 75%,
+      57.14% 100%,42.86% 100%,42.86% 75%,28.57% 75%,28.57% 50%,14.29% 50%,14.29% 25%,0 25%);
+    transition:transform .3s var(--ease-shut)}
   .srcs-dd[open] .srcs-arrow{transform:rotate(180deg);transition-timing-function:var(--ease)}
-  .srcs-dd::details-content{block-size:0;overflow:clip;overflow-clip-margin:12px;
+  .srcs-dd .panel{border:2px solid var(--ink);box-shadow:var(--shadow-2);margin:0 6px 6px 0}
+  .srcs-dd::details-content{block-size:0;overflow:clip;overflow-clip-margin:8px;
     transition:block-size .3s var(--ease-shut),content-visibility .3s var(--ease-shut) allow-discrete}
   .srcs-dd[open]::details-content{block-size:auto;transition-timing-function:var(--ease)}
   /* ponytail: no height interpolation (Firefox, older Safari) = drop-in slide on open only, instant close */
@@ -759,7 +771,8 @@
     .srcs-dd[open] .panel{animation:srcs-drop .3s var(--ease)}
   }
   @keyframes srcs-drop{from{opacity:0;transform:translateY(-12px)}}
-  @media (prefers-reduced-motion:reduce){.srcs-dd::details-content,.srcs-arrow{transition:none}.srcs-dd .panel{animation:none}}
+  @media (prefers-reduced-motion:reduce){.srcs-dd::details-content,.srcs-arrow,.srcs-tab{transition:none}.srcs-dd .panel{animation:none}
+    .srcs-tab:active{transform:translate(1px,1px)}}
 
   /* ===== Form fields (contact page) — same ink-border/block-shadow language
      as .picker select above, ported from ui_design/overworld/css/system.css ===== */

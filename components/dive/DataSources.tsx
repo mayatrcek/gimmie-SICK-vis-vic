@@ -25,7 +25,7 @@ export default function DataSources() {
     <details className="srcs-dd" id="sources">
       <summary className="srcs-tab">
         <h2>Where the data comes from</h2>
-        <span className="srcs-arrow" aria-hidden="true">▾</span>
+        <span className="srcs-arrow" aria-hidden="true" />
       </summary>
       <div className="panel">
         <div className="panel-bd">
