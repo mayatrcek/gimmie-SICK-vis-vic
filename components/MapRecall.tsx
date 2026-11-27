@@ -9,7 +9,7 @@ import "@/lib/leaflet/wheelWhileDrag";
 // to the map's maxBounds: minZoom is the widest zoom at which the view still
 // fits inside the box (recomputed on resize), so you can't zoom out far enough
 // to see past it, and a map with no saved view opens at exactly that zoom,
-// sat on the coast.
+// on its own center prop.
 export default function MapRecall({ name }: { name: string }) {
   const map = useMap();
   useEffect(() => {
@@ -23,8 +23,8 @@ export default function MapRecall({ name }: { name: string }) {
     try {
       view = JSON.parse(localStorage.getItem(key)!);
     } catch {} // corrupt entry (or storage blocked) → default view
-    // coast-first default: aim at the box's south edge, setView's maxBounds clamp lifts it to the lowest valid center
-    if (!view && box && map.getZoom() < minZ) view = { lat: box.getSouth(), lng: box.getCenter().lng, z: minZ };
+    // default: the map's own center prop at the fit zoom (setView clamps it into maxBounds)
+    if (!view && box && map.getZoom() < minZ) view = { ...map.getCenter(), z: minZ };
     if (view) map.setView([view.lat, view.lng], Math.max(view.z, minZ), { animate: false });
     map.setMinZoom(minZ);
 

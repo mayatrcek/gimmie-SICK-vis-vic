@@ -27,9 +27,11 @@ export function coordPopupContent(lat: number, lng: number): HTMLElement {
 }
 
 // Victoria + Bass Strait, for the interactive maps' maxBounds: SA border on the
-// west, NSW border (Cape Howe) on the east, south to just above King Island.
+// west, NSW border (Cape Howe) on the east, south through the Bass Strait
+// islands (King, Flinders, Cape Barren, Clarke), stopping just short of
+// Tasmania's north coast (Cape Grim -40.68).
 // ponytail: a rectangle, so its NE corner still holds a slice of southern NSW
 export const VIC_BOUNDS: [[number, number], [number, number]] = [
-  [-39.5, 140.96],
+  [-40.65, 140.96],
   [-34.0, 149.98],
 ];
