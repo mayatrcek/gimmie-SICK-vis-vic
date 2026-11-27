@@ -21,31 +21,26 @@ const SOURCES: [string, string, string?][] = [
 ];
 
 // The list sits at the foot of the page, so opening it rolls it out below the
-// fold. Once it has rolled out, scroll the page down until the whole card is on
-// screen, but never push the tab up under the sticky tab bar. It waits for the
-// roll because the page is still short while it runs, and the browser clamps a
-// scroll to the height the page has right then.
-function reveal(d: HTMLDetailsElement) {
-  const r = d.getBoundingClientRect();
+// fold. Scroll the page with the roll: every frame, pin the card's growing
+// bottom edge to the bottom of the screen, so the scroll rides the roll's own
+// easing. A single smooth scroll can't: the page is still short while the roll
+// runs, and the browser clamps a scroll to the height the page has right then.
+// It stops before the tab would go up under the sticky tab bar.
+function follow(d: HTMLDetailsElement) {
   const tabh = parseFloat(getComputedStyle(d).getPropertyValue("--tabh")) || 0;
-  const by = Math.min(r.bottom + 16 - innerHeight, r.top - tabh - 12);
-  if (by > 0) {
-    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scrollBy({ top: by, behavior: smooth ? "smooth" : "auto" });
-  }
+  // ponytail: runs a little past the .3s roll in overworld.css; stretch it if the roll gets longer
+  const end = performance.now() + 450;
+  const step = () => {
+    const r = d.getBoundingClientRect();
+    const by = Math.min(r.bottom + 16 - innerHeight, r.top - tabh - 12);
+    if (by > 0) scrollBy({ top: by, behavior: "instant" });
+    if (d.open && performance.now() < end) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function onToggle(e: React.SyntheticEvent<HTMLDetailsElement>) {
-  const d = e.currentTarget;
-  if (!d.open) return;
-  // Wait out the roll. It runs on ::details-content, which neither fires
-  // transitionend nor shows up in getAnimations() (Chrome, measured), so this
-  // waits on the caret's turn instead: same .3s in overworld.css, keep them
-  // equal. Reduced motion has no caret turn, so it scrolls straight away.
-  requestAnimationFrame(() => {
-    const rolls = d.getAnimations({ subtree: true });
-    Promise.all(rolls.map((a) => a.finished)).then(() => d.open && reveal(d), () => {});
-  });
+  if (e.currentTarget.open) follow(e.currentTarget);
 }
 
 export default function DataSources() {
