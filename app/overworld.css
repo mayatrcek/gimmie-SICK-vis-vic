@@ -742,10 +742,11 @@
   .srcs dd{margin:0;color:var(--ink)}
   .srcs-rating{margin:0 0 14px;line-height:1.55}
   .srcs-note{margin:14px 0 0;color:var(--muted);font-size:13px}
-  /* Sources dropdown: a bare VT323 tab, the panel rolls down under it. */
+  /* Sources dropdown: a boxed VT323 tab, the panel rolls down under it. */
   .srcs-dd{margin:0 0 16px;interpolate-size:allow-keywords}
   .srcs-tab{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
-    font-family:var(--font-hud);color:var(--ink);padding:4px 0 10px}
+    font-family:var(--font-hud);color:var(--ink);text-transform:uppercase;
+    border:2px solid var(--ink);padding:6px 14px;margin-bottom:10px}
   .srcs-tab::-webkit-details-marker{display:none}
   .srcs-tab h2{font:inherit;font-size:28px;line-height:1;margin:0;font-weight:400}
   .srcs-arrow{font-size:22px;line-height:1;transition:transform .3s var(--ease-shut)}
