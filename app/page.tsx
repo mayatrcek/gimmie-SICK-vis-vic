@@ -147,7 +147,7 @@ export default function Home() {
       {/* Summary */}
       <section id="summary" className="bg-parchment py-xxxl px-bleed" style={{ scrollMarginTop: "var(--tabh)" }}>
         <div className="max-w-page-max mx-auto">
-          <div className="bg-parchment p-xxl border-2 border-ink-soft shadow-[8px_8px_0px_0px_#3A332A]">
+          <div className="bg-bone p-xxl border-2 border-ink-soft shadow-[8px_8px_0px_0px_#3A332A]">
             <h2 className="home-h2 font-display-lg text-headline-lg text-ink-soft mb-md uppercase">
               SUMMARY
             </h2>
@@ -236,7 +236,7 @@ export default function Home() {
           white-on-transparent, so it sits on the shop's own teal, not parchment. */}
       <section className="bg-parchment py-xxxl px-bleed">
         <div className="max-w-page-max mx-auto flex flex-col lg:flex-row items-center gap-xxl">
-          <div className="flex-1 self-stretch bg-parchment p-xxl border-2 border-ink-soft shadow-[8px_8px_0px_0px_#3A332A]">
+          <div className="flex-1 self-stretch bg-bone p-xxl border-2 border-ink-soft shadow-[8px_8px_0px_0px_#3A332A]">
             <h2 className="home-h2 font-display-lg text-headline-lg text-ink-soft mb-md uppercase">
               MY RECOMMENDED WORKFLOW
             </h2>
@@ -282,7 +282,7 @@ export default function Home() {
             <div className="p-lg text-ink-soft">
               <p className="font-hud-md text-hud-md text-primary uppercase tracking-widest">Sticker · New</p>
               <h2 className="font-display-lg text-headline-lg mb-sm">Port Jackson Shark</h2>
-              <p className="font-body-md text-body-md opacity-80">Now available on my shop!</p>
+              <p className="font-hud-md text-hud-md opacity-80">Now available on my shop!</p>
               {/* inline: .home [class*="border-"] would force a solid box border */}
               <div className="flex justify-center mt-lg pt-lg" style={{ borderTop: "2px dotted rgb(58 51 42 / 0.3)" }}>
                 <span className="btn btn-primary">Get it here ▸</span>
