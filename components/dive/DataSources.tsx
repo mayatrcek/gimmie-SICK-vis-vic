@@ -20,35 +20,40 @@ const SOURCES: [string, string, string?][] = [
 
 export default function DataSources() {
   return (
-    <div className="panel" id="sources">
-      <div className="panel-hd">
-        <h2 className="panel-ttl">Where the data comes from</h2>
+    // Native <details>: the list stays in the server HTML for crawlers, and a
+    // #sources link or find-in-page opens it on its own.
+    <details className="srcs-dd" id="sources">
+      <summary className="srcs-tab">
+        <h2>Where the data comes from</h2>
+        <span className="srcs-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div className="panel">
+        <div className="panel-bd">
+          <p className="srcs-rating">
+            1&ndash;10 rating: subjective to the reader. Below 5 is not recommended. Above 7 implies
+            comfortable dive conditions.
+          </p>
+          <dl className="srcs">
+            {SOURCES.map(([what, source, href]) => (
+              <div key={what}>
+                <dt>{what}:</dt>
+                <dd>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener">
+                      {source}
+                    </a>
+                  ) : (
+                    source
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="srcs-note">
+            For planning only. Check official forecasts and tides before you get in the water.
+          </p>
+        </div>
       </div>
-      <div className="panel-bd">
-        <p className="srcs-rating">
-          1&ndash;10 rating: subjective to the reader. Below 5 is not recommended. Above 7 implies
-          comfortable dive conditions.
-        </p>
-        <dl className="srcs">
-          {SOURCES.map(([what, source, href]) => (
-            <div key={what}>
-              <dt>{what}:</dt>
-              <dd>
-                {href ? (
-                  <a href={href} target="_blank" rel="noopener">
-                    {source}
-                  </a>
-                ) : (
-                  source
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="srcs-note">
-          For planning only. Check official forecasts and tides before you get in the water.
-        </p>
-      </div>
-    </div>
+    </details>
   );
 }

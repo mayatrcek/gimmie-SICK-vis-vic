@@ -742,6 +742,23 @@
   .srcs dd{margin:0;color:var(--ink)}
   .srcs-rating{margin:0 0 14px;line-height:1.55}
   .srcs-note{margin:14px 0 0;color:var(--muted);font-size:13px}
+  /* Sources dropdown: a bare VT323 tab, the panel rolls down under it. */
+  .srcs-dd{margin:0 0 16px;interpolate-size:allow-keywords}
+  .srcs-tab{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+    font-family:var(--font-hud);color:var(--ink);padding:4px 0 10px}
+  .srcs-tab::-webkit-details-marker{display:none}
+  .srcs-tab h2{font:inherit;font-size:28px;line-height:1;margin:0;font-weight:400}
+  .srcs-arrow{font-size:22px;line-height:1;transition:transform .3s var(--ease-shut)}
+  .srcs-dd[open] .srcs-arrow{transform:rotate(180deg);transition-timing-function:var(--ease)}
+  .srcs-dd::details-content{block-size:0;overflow:clip;overflow-clip-margin:12px;
+    transition:block-size .3s var(--ease-shut),content-visibility .3s var(--ease-shut) allow-discrete}
+  .srcs-dd[open]::details-content{block-size:auto;transition-timing-function:var(--ease)}
+  /* ponytail: no height interpolation (Firefox, older Safari) = drop-in slide on open only, instant close */
+  @supports not (interpolate-size:allow-keywords){
+    .srcs-dd[open] .panel{animation:srcs-drop .3s var(--ease)}
+  }
+  @keyframes srcs-drop{from{opacity:0;transform:translateY(-12px)}}
+  @media (prefers-reduced-motion:reduce){.srcs-dd::details-content,.srcs-arrow{transition:none}.srcs-dd .panel{animation:none}}
 
   /* ===== Form fields (contact page) — same ink-border/block-shadow language
      as .picker select above, ported from ui_design/overworld/css/system.css ===== */
