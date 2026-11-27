@@ -5,6 +5,7 @@ import { AttributionControl, MapContainer, TileLayer, useMap } from "react-leafl
 import { esriExport } from "@/lib/leaflet/EsriExport";
 import MapLoading from "@/components/MapLoading";
 import MapRecall from "@/components/MapRecall";
+import { VIC_BOUNDS } from "@/lib/coords";
 import CoordCopy from "@/components/geo/CoordCopy";
 import { addGeoBase } from "@/lib/leaflet/geoBase";
 
@@ -45,11 +46,7 @@ export default function DepthMap() {
         center={[-38.29, 144.66]}
         zoom={12}
         scrollWheelZoom
-        minZoom={6}
-        maxBounds={[
-          [-44.2, 139.5],
-          [-33.8, 150.8],
-        ]}
+        maxBounds={VIC_BOUNDS}
         maxBoundsViscosity={1.0}
         attributionControl={false}
         style={{ height: 560, width: "100%" }}

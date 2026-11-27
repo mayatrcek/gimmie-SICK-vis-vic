@@ -7,6 +7,7 @@ import L from "leaflet";
 import { SST_REGION, sstURL } from "@/lib/api/erddap";
 import { pixelDotIcon } from "@/lib/leaflet/icons";
 import MapRecall from "@/components/MapRecall";
+import { VIC_BOUNDS } from "@/lib/coords";
 import { coordPopupContent } from "@/lib/coords";
 
 type Stretch = { min?: number; max?: number };
@@ -137,8 +138,7 @@ export default function SstMap({ stretch, day }: { stretch: Stretch; day?: strin
         zoom={7}
         scrollWheelZoom
         attributionControl={false}
-        minZoom={6}
-        maxBounds={SST_REGION}
+        maxBounds={VIC_BOUNDS}
         maxBoundsViscosity={1.0}
       >
         <MapRecall name="sst" />

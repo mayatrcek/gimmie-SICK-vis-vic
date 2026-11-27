@@ -6,6 +6,7 @@ import L from "leaflet";
 
 import { BBOX, GIBS } from "./gibs";
 import MapRecall from "@/components/MapRecall";
+import { VIC_BOUNDS } from "@/lib/coords";
 import CoordCopy from "@/components/geo/CoordCopy";
 
 const B: [[number, number], [number, number]] = [
@@ -87,11 +88,7 @@ export default function ChlorophyllMap({ day, layer }: { day: string; layer: str
         zoom={7}
         scrollWheelZoom
         attributionControl={false}
-        minZoom={6}
-        maxBounds={[
-          [-44.2, 139.5],
-          [-33.8, 150.8],
-        ]}
+        maxBounds={VIC_BOUNDS}
         maxBoundsViscosity={1.0}
       >
         <MapRecall name="chlorophyll" />
