@@ -55,7 +55,6 @@ export default function SatelliteMap({ date }: { date: string }) {
       bounds={VIC_COAST_BOUNDS}
       maxBounds={VIC_COAST_BOUNDS}
       maxBoundsViscosity={1.0}
-      minZoom={7}
       maxZoom={16}
       attributionControl={false}
     >
