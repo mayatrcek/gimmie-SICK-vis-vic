@@ -7,6 +7,15 @@ import MapLoading from "@/components/MapLoading";
 import MapRecall from "@/components/MapRecall";
 import CoordCopy from "@/components/geo/CoordCopy";
 import { RENDER_V, VIC_COAST_BOUNDS, landBackdropMercatorURL } from "@/lib/api/sentinel";
+import { VIC_BOUNDS } from "@/lib/coords";
+
+// Pannable area: the coast strip the scans are catalogued for, stretched south
+// to the other maps' limit so the Bass Strait islands are reachable. Tiles
+// render on demand for any bbox; the card thumbnail stays on the coast strip.
+const MAP_BOUNDS: [[number, number], [number, number]] = [
+  [VIC_BOUNDS[0][0], VIC_COAST_BOUNDS[0][1]],
+  VIC_COAST_BOUNDS[1],
+];
 
 // Two layers under the satellite tiles:
 //
@@ -22,9 +31,9 @@ import { RENDER_V, VIC_COAST_BOUNDS, landBackdropMercatorURL } from "@/lib/api/s
 function Backdrop({ date }: { date: string }) {
   const map = useMap();
   useEffect(() => {
-    const sw = map.options.crs!.project(L.latLng(VIC_COAST_BOUNDS[0][0], VIC_COAST_BOUNDS[0][1]));
-    const ne = map.options.crs!.project(L.latLng(VIC_COAST_BOUNDS[1][0], VIC_COAST_BOUNDS[1][1]));
-    const land = L.imageOverlay(landBackdropMercatorURL(`${sw.x},${sw.y},${ne.x},${ne.y}`), VIC_COAST_BOUNDS, {
+    const sw = map.options.crs!.project(L.latLng(MAP_BOUNDS[0][0], MAP_BOUNDS[0][1]));
+    const ne = map.options.crs!.project(L.latLng(MAP_BOUNDS[1][0], MAP_BOUNDS[1][1]));
+    const land = L.imageOverlay(landBackdropMercatorURL(`${sw.x},${sw.y},${ne.x},${ne.y}`), MAP_BOUNDS, {
       pane: "tilePane",
       className: "compmask",
       interactive: false,
@@ -53,7 +62,7 @@ export default function SatelliteMap({ date }: { date: string }) {
     <MapContainer
       id="satmap"
       bounds={VIC_COAST_BOUNDS}
-      maxBounds={VIC_COAST_BOUNDS}
+      maxBounds={MAP_BOUNDS}
       maxBoundsViscosity={1.0}
       maxZoom={16}
       attributionControl={false}
